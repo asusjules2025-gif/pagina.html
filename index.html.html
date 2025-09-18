@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Café Origen Sucre va digital</title>
+  <meta name="description" content="Café de origen colombiano. Compra granos, molidos y kits de regalo. Envíos en Colombia. Paga con Wompi, PayU, Mercado Pago, Nequi o Daviplata."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0e0a07;         /* tostado oscuro */
+      --bg-soft:#1a130f;
+      --accent:#c67c4e;     /* caramelo */
+      --accent-2:#8b5a3c;   /* cacao */
+      --text:#f4ede6;       /* crema */
+      --muted:#cdb9aa;
+      --chip:#2a211c;
+      --ok:#3ac47d;
+      --err:#ff5d5d;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
+    a{color:var(--accent)}
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(14,10,7,.95),rgba(14,10,7,.75));backdrop-filter:saturate(150%) blur(6px);}
+    .wrap{max-width:1100px;margin:auto;padding:0 1rem}
+    .nav{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.8rem 0}
+    .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+    .logo{width:40px;height:40px;border-radius:12px;background:conic-gradient(from 210deg at 50% 50%, #3d2415, #c67c4e);box-shadow:0 0 0 3px #231913 inset}
+    .brand h1{font-size:1.05rem;line-height:1.1;margin:0;font-weight:700}
+    .nav-actions{display:flex;align-items:center;gap:.5rem}
+    .btn, button{cursor:pointer;border:0;border-radius:14px;padding:.7rem 1rem;font-weight:600}
+    .btn-primary{background:var(--accent);color:#1c110b;}
+    .btn-outline{background:transparent;color:var(--text);border:1px solid #3a2a22}
+    .btn-icon{display:inline-flex;align-items:center;gap:.5rem}
+    .pill{background:var(--chip);border:1px solid #3a2a22;padding:.25rem .6rem;border-radius:999px;font-size:.8rem;color:var(--muted)}
+
+    /* Hero */
+    .hero{position:relative;overflow:hidden}
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding:3rem 1rem}
+    @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;}}
+    .hero h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:.2rem 0 .6rem}
+    .hero p{color:var(--muted);margin:0 0 1.2rem}
+    .hero-figure{position:relative}
+    .hero-figure img{width:100%;border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.4);}
+    .badge{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid #3a2a22;padding:.6rem .8rem;border-radius:12px;font-size:.85rem}
+
+    /* Chips */
+    .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+
+    /* Catalog */
+    section{padding:2.5rem 0}
+    .section-title{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--bg-soft);border:1px solid #2c211b;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .card img{width:100%;height:190px;object-fit:cover}
+    .card-body{padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+    .price{font-weight:700}
+    .tag{font-size:.75rem;opacity:.9;background:#281f19;color:#f0e4da;border:1px solid #3a2a22;padding:.15rem .45rem;border-radius:7px}
+
+    .toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0 1.2rem}
+    .toolbar input, .toolbar select{background:#1a1410;color:var(--text);border:1px solid #3a2a22;padding:.6rem .7rem;border-radius:12px}
+
+    /* Cart */
+    .cart-mini{position:fixed;right:18px;bottom:18px;z-index:60;}
+    .cart-mini button{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+    /* Modal */
+    dialog{border:1px solid #3a2a22;border-radius:16px;background:var(--bg);color:var(--text);max-width:720px;width:100%}
+    dialog::backdrop{background:rgba(0,0,0,.6)}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;padding:1rem;border-bottom:1px solid #2c211b}
+    .modal-body{padding:1rem}
+    .gateways{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
+    @media (max-width:900px){.gateways{grid-template-columns:repeat(3,1fr)}}
+    .gw{background:#1a1410;border:1px solid #3a2a22;border-radius:14px;padding:.8rem;cursor:pointer;text-align:center}
+    .gw small{display:block;color:var(--muted)}
+
+    /* Sections */
+    .about, .testi{background:radial-gradient(1200px 600px at 30% -10%, rgba(198,124,78,.12), transparent)}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+    .kpi{background:#1a1410;border:1px solid #3a2a22;border-radius:14px;padding:1rem;text-align:center}
+
+    footer{border-top:1px solid #2c211b;padding:2rem 0;color:var(--muted)}
+    .whatsapp{position:fixed;left:18px;bottom:18px;background:#25D366;color:#03220F;border-radius:999px;padding:.8rem 1rem;font-weight:700}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>Café Origen Sucre <span style="color:var(--accent)">va digital</span></h1>
+      </a>
+      <div class="nav-actions">
+        <span class="pill">Envíos a toda Colombia</span>
+        <button class="btn btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Nosotros</button>
+        <button class="btn btn-primary btn-icon" onclick="openCart()">🛒 Carrito <span id="cartCount" class="pill" style="margin-left:.5rem">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h2>Del grano a tu taza: <span style="color:var(--accent)">origen Sucre</span>, aroma que cuenta historias.</h2>
+          <p>Cosechado en suelos andinos, tostado en lotes pequeños y entregado fresco. Disfruta café de origen con notas a panela, cacao y frutas rojas.</p>
+          <div class="chips">
+            <span class="pill">☕ Tueste medio y oscuro</span>
+            <span class="pill">🌱 Comercio directo</span>
+            <span class="pill">🚚 24–72h nacionales</span>
+          </div>
+          <div style="margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver catálogo</button>
+            <a class="btn btn-outline" href="https://wa.me/57XXXXXXXXXX?text=Hola%20Café%20Origen%20Sucre,%20quiero%20asesoría%20para%20mi%20pedido" target="_blank" rel="noopener">👋 Asesoría por WhatsApp</a>
+          </div>
+        </div>
+        <div class="hero-figure">
+          <img alt="Granos de café tostado en una mesa rústica" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1600&auto=format&fit=crop"/>
+          <div class="badge">“Despierta suave, vive sabroso.”</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="wrap">
+      <div class="section-title">
+        <h3 style="margin:0">Catálogo</h3>
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Buscar… (ej. panela, oscuro)" oninput="renderProducts()"/>
+          <select id="filter" onchange="renderProducts()">
+            <option value="">Todos</option>
+            <option value="grano">En grano</option>
+            <option value="molido">Molido</option>
+            <option value="capsulas">Cápsulas</option>
+            <option value="kit">Kits</option>
+          </select>
+          <select id="sort" onchange="renderProducts()">
+            <option value="popular">Más populares</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+          </select>
+        </div>
+      </div>
+      <div id="productGrid" class="grid"></div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="about" class="about">
+      <div class="wrap">
+        <div class="section-title"><h3 style="margin:0">Nosotros</h3></div>
+        <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:1rem;align-items:center">
+          <div>
+            <p>Somos una casa tostadora del departamento de Sucre, Colombia. Trabajamos con familias caficultoras que cuidan el grano desde la cereza hasta el empaque. Creemos en precios justos, calidad constante y transparencia.</p>
+            <div class="kpis">
+              <div class="kpi"><div style="font-weight:700;font-size:1.6rem">+1,200</div><div>clientes felices</div></div>
+              <div class="kpi"><div style="font-weight:700;font-size:1.6rem">84</div><div>puntos SCA promedio</div></div>
+              <div class="kpi"><div style="font-weight:700;font-size:1.6rem">24–72h</div><div>envíos nacionales</div></div>
+              <div class="kpi"><div style="font-weight:700;font-size:1.6rem">0%</div><div>azúcares añadidos</div></div>
+            </div>
+          </div>
+          <img alt="Vertido de café filtrado con método V60" style="width:100%;border-radius:16px;border:1px solid #2c211b" src="https://images.unsplash.com/photo-1503481766315-7a586b20f66d?q=80&w=1200&auto=format&fit=crop"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="testi">
+      <div class="wrap">
+        <div class="section-title"><h3 style="margin:0">Lo que dicen los cafeteros</h3></div>
+        <div class="grid">
+          <div class="card"><div class="card-body"><strong>“Aroma brutal.”</strong><p>El tueste medio resalta panela y cacao. Perfecto para prensa francesa. — <em>Diana, Medellín</em></p></div></div>
+          <div class="card"><div class="card-body"><strong>“Entrega rápida.”</strong><p>Hice el pedido el lunes y el miércoles ya estaba en Bogotá. — <em>Julián, Bogotá</em></p></div></div>
+          <div class="card"><div class="card-body"><strong>“Café honesto.”</strong><p>Se siente fresco y limpio, sin amargor. — <em>Luisa, Sincelejo</em></p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="wrap">
+      <div class="section-title"><h3 style="margin:0">Contacto</h3></div>
+      <div class="grid">
+        <div class="card"><div class="card-body">
+          <p><strong>Mayoristas, cafeterías y oficinas</strong></p>
+          <p>Escríbenos a <a href="mailto:ventas@origen-sucre.co">ventas@origen-sucre.co</a> o por WhatsApp y recibe lista de precios.</p>
+          <a class="btn btn-primary" href="https://wa.me/57XXXXXXXXXX?text=Hola%20Café%20Origen%20Sucre" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <p><strong>Visítanos</strong></p>
+          <p>Sincelejo, Sucre — Colombia<br/>Lun–Sáb 9:00–18:00</p>
+          <p class="pill">Tienda física + tostadora</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <p><strong>Políticas</strong></p>
+          <p>Devoluciones en 7 días si el sello está intacto. Envíos con transportadoras nacionales.</p>
+          <a class="btn btn-outline" href="#" onclick="alert('Aquí puedes enlazar un PDF de políticas.')">Ver políticas</a>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © <span id="year"></span> Café Origen Sucre va digital — Hecho con ♥ en Colombia.
+    </div>
+  </footer>
+
+  <!-- BOTÓN WHATSAPP -->
+  <a class="whatsapp" href="https://wa.me/57XXXXXXXXXX?text=Hola%20quiero%20comprar%20café%20de%20origen" target="_blank" rel="noopener">WhatsApp</a>
+
+  <!-- CART FLOAT -->
+  <div class="cart-mini">
+    <button class="btn btn-primary btn-icon" onclick="openCart()">🛒 Ver carrito <span id="cartCountFab" class="pill">0</span></button>
+  </div>
+
+  <!-- MODAL CARRITO / CHECKOUT -->
+  <dialog id="cartModal">
+    <div class="modal-head">
+      <strong>Tu carrito</strong>
+      <button class="btn btn-outline" onclick="closeCart()">Cerrar</button>
+    </div>
+    <div class="modal-body">
+      <div id="cartItems"></div>
+      <hr style="border-color:#2c211b"/>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+        <div>
+          <div>Subtotal: <strong id="subtotal">$0</strong></div>
+          <small class="pill">El envío se calcula al finalizar</small>
+        </div>
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-outline" onclick="emptyCart()">Vaciar</button>
+          <button class="btn btn-primary" onclick="openCheckout()">Finalizar compra</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL PASARELAS -->
+  <dialog id="checkoutModal">
+    <div class="modal-head">
+      <strong>Paga seguro (Colombia)</strong>
+      <button class="btn btn-outline" onclick="document.getElementById('checkoutModal').close()">Cerrar</button>
+    </div>
+    <div class="modal-body">
+      <p>Elige tu pasarela. Puedes configurar tus enlaces reales en el código (busca <code>PAYMENT_LINKS</code>). En modo demo abriremos enlaces de prueba.</p>
+      <div class="gateways">
+        <div class="gw" onclick="pay('wompi')">🟣 Wompi <small>Checkout</small></div>
+        <div class="gw" onclick="pay('payu')">🟧 PayU <small>Formulario demo</small></div>
+        <div class="gw" onclick="pay('mp')">🔵 Mercado Pago <small>Link</small></div>
+        <div class="gw" onclick="pay('nequi')">🟪 Nequi <small>Link</small></div>
+        <div class="gw" onclick="pay('daviplata')">🔴 Daviplata <small>Link</small></div>
+      </div>
+      <div id="checkoutInfo" style="margin-top:1rem;color:var(--muted)"></div>
+    </div>
+  </dialog>
+
+  <script>
+    // ==== DATOS DE PRODUCTO ====
+    const PRODUCTS = [
+      {id:'gr1',name:'Café Origen Sucre - Tueste Medio 500g', price:38000, tag:'grano', img:'https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=1200&auto=format&fit=crop', notes:['panela','cacao','frutos rojos']},
+      {id:'gr2',name:'Café Origen Sucre - Tueste Oscuro 500g', price:36000, tag:'grano', img:'https://images.unsplash.com/photo-1512568400610-62da28bc8a13?q=80&w=1200&auto=format&fit=crop', notes:['chocolate amargo','nuez','corposo']},
+      {id:'mo1',name:'Café Molido Filtro 500g', price:39000, tag:'molido', img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop', notes:['limpio','dulce','balanceado']},
+      {id:'mo2',name:'Café Molido Espresso 500g', price:42000, tag:'molido', img:'https://images.unsplash.com/photo-1481391048959-2f0f9c1698b2?q=80&w=1200&auto=format&fit=crop', notes:['intenso','siruposo','crema']},
+      {id:'ca1',name:'Cápsulas 10 uds (Compatibles*)', price:28000, tag:'capsulas', img:'https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1200&auto=format&fit=crop', notes:['rápidas','prácticas']},
+      {id:'kit1',name:'Kit Regalo: Bolsa + V60 + Filtros', price:129000, tag:'kit', img:'https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1200&auto=format&fit=crop', notes:['ideal para iniciar','ligero']},
+      {id:'kit2',name:'Kit Oficina: 2x500g + Prensa', price:159000, tag:'kit', img:'https://images.unsplash.com/photo-1459755486867-b55449bb39ff?q=80&w=1200&auto=format&fit=crop', notes:['rendidor','práctico']},
+      {id:'gr3',name:'Edición Limitada Microlote 250g', price:49000, tag:'grano', img:'https://images.unsplash.com/photo-1422206830446-6674935469b6?q=80&w=1200&auto=format&fit=crop', notes:['floral','brillante']},
+    ];
+
+    // ==== ENLACES DE PASARELAS (reemplaza con tus links reales) ====
+    const PAYMENT_LINKS = {
+      wompi: '',     // p.ej.: https://checkout.wompi.co/l/tu-link
+      mp: '',        // Mercado Pago: link de pago
+      nequi: '',     // Link de recaudo de Nequi
+      daviplata: '', // Link Daviplata
+      // Para PayU usamos un formulario de prueba si no configuras producción
+      payu: {
+        sandbox: true,
+        merchantId: '508029', // Demo de PayU
+        accountId: '512321',  // Demo
+        description: 'Compra Café Origen Sucre',
+        referenceCode: 'TEST_' + Math.random().toString(36).slice(2,8).toUpperCase(),
+        amount: '10000',
+        tax: '0',
+        taxReturnBase: '0',
+        currency: 'COP',
+        signature: 'e336d8f4a1b6a9f1a4b0b2f0b1ae4b5a', // solo demo
+        buyerEmail: 'test@test.com',
+        responseUrl: location.href,
+        confirmationUrl: location.href
+      }
+    };
+
+    // ==== ESTADO DEL CARRITO ====
+    const fmtCOP = v => new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(v);
+    let cart = JSON.parse(localStorage.getItem('cart_sucre')||'[]');
+
+    function saveCart(){
+      localStorage.setItem('cart_sucre', JSON.stringify(cart));
+      updateCartBadges();
+    }
+
+    function updateCartBadges(){
+      const count = cart.reduce((a,i)=>a+i.qty,0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartCountFab').textContent = count;
+    }
+
+    function addToCart(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      const ex = cart.find(x=>x.id===id);
+      if(ex) ex.qty++; else cart.push({id, qty:1, price:p.price});
+      saveCart();
+      openCart();
+      renderCart();
+    }
+
+    function removeFromCart(id){
+      cart = cart.filter(x=>x.id!==id);
+      saveCart();
+      renderCart();
+    }
+
+    function changeQty(id,delta){
+      const ex = cart.find(x=>x.id===id);
+      if(!ex) return;
+      ex.qty += delta;
+      if(ex.qty<=0) removeFromCart(id); else { saveCart(); renderCart(); }
+    }
+
+    function emptyCart(){ cart=[]; saveCart(); renderCart(); }
+
+    function openCart(){ document.getElementById('cartModal').showModal(); renderCart(); }
+    function closeCart(){ document.getElementById('cartModal').close(); }
+
+    function renderCart(){
+      const box = document.getElementById('cartItems');
+      if(cart.length===0){ box.innerHTML = '<p>Tu carrito está vacío.</p>'; document.getElementById('subtotal').textContent=fmtCOP(0); return; }
+      const items = cart.map(line => {
+        const p = PRODUCTS.find(x=>x.id===line.id);
+        return `<div style="display:grid;grid-template-columns:1fr auto auto auto;gap:.6rem;align-items:center;margin:.4rem 0">
+          <div><strong>${p.name}</strong><div class="pill" style="display:inline-block;margin-top:.3rem">${fmtCOP(p.price)} c/u</div></div>
+          <div style="display:flex;gap:.3rem;align-items:center">
+            <button class="btn btn-outline" onclick="changeQty('${p.id}',-1)">−</button>
+            <span>${line.qty}</span>
+            <button class="btn btn-outline" onclick="changeQty('${p.id}',1)">+</button>
+          </div>
+          <div class="price">${fmtCOP(p.price * line.qty)}</div>
+          <button class="btn" style="background:#2a211c;color:#f1e7de" onclick="removeFromCart('${p.id}')">✕</button>
+        </div>`;
+      }).join('');
+      box.innerHTML = items;
+      const subtotal = cart.reduce((a,i)=> a + i.price*i.qty, 0);
+      document.getElementById('subtotal').textContent = fmtCOP(subtotal);
+    }
+
+    // ==== RENDER PRODUCTOS ====
+    function renderProducts(){
+      const q = (document.getElementById('search').value||'').toLowerCase();
+      const f = document.getElementById('filter').value;
+      const s = document.getElementById('sort').value;
+      let list = PRODUCTS.filter(p => (!f || p.tag===f) && (p.name.toLowerCase().includes(q) || p.notes.join(' ').includes(q)));
+      if(s==='price-asc') list.sort((a,b)=>a.price-b.price);
+      else if(s==='price-desc') list.sort((a,b)=>b.price-a.price);
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = list.map(p=>`
+        <article class="card">
+          <img src="${p.img}" alt="${p.name}">
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;gap:.6rem">
+              <div>
+                <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.3rem">
+                  <span class="tag">${p.tag}</span>
+                  ${p.notes.map(n=>`<span class="tag">${n}</span>`).join('')}
+                </div>
+                <h4 style="margin:.1rem 0 .2rem;font-size:1rem">${p.name}</h4>
+                <div class="price">${fmtCOP(p.price)}</div>
+              </div>
+              <button class="btn btn-primary" onclick="addToCart('${p.id}')">Agregar</button>
+            </div>
+          </div>
+        </article>`).join('');
+    }
+
+    // ==== CHECKOUT ====
+    function openCheckout(){
+      if(cart.length===0){ alert('Agrega productos al carrito primero.'); return; }
+      document.getElementById('checkoutModal').showModal();
+      document.getElementById('checkoutInfo').innerHTML = '';
+    }
+
+    function totalCOP(){ return cart.reduce((a,i)=> a + i.price*i.qty, 0); }
+
+    function pay(kind){
+      const total = totalCOP();
+      // Actualiza la cantidad para PayU demo
+      if(kind==='payu' && PAYMENT_LINKS.payu){ PAYMENT_LINKS.payu.amount = String(total || 10000); }
+
+      const openExt = (url,msg)=>{
+        if(url){ window.open(url,'_blank'); }
+        document.getElementById('checkoutInfo').innerHTML = msg || '';
+      };
+
+      if(kind==='wompi'){
+        if(PAYMENT_LINKS.wompi){ openExt(PAYMENT_LINKS.wompi, 'Abriendo Wompi…'); }
+        else openExt('https://checkout.wompi.co/p/', 'Demo: abre el homepage de Wompi. Reemplaza <code>PAYMENT_LINKS.wompi</code> con tu link de cobro.');
+      }
+      else if(kind==='mp'){
+        if(PAYMENT_LINKS.mp){ openExt(PAYMENT_LINKS.mp, 'Abriendo Mercado Pago…'); }
+        else openExt('https://www.mercadopago.com.co/checkout/', 'Demo: página de Mercado Pago. Configura tu link de pago para cobros reales.');
+      }
+      else if(kind==='nequi'){
+        if(PAYMENT_LINKS.nequi){ openExt(PAYMENT_LINKS.nequi, 'Abriendo link Nequi…'); }
+        else openExt('https://www.nequi.com.co/', 'Demo: sitio de Nequi. En tu cuenta de negocios crea tu link y pégalo en el código.');
+      }
+      else if(kind==='daviplata'){
+        if(PAYMENT_LINKS.daviplata){ openExt(PAYMENT_LINKS.daviplata, 'Abriendo link Daviplata…'); }
+        else openExt('https://www.daviplata.com/', 'Demo: sitio de Daviplata. Configura tu link de cobro aquí.');
+      }
+      else if(kind==='payu'){
+        const cfg = PAYMENT_LINKS.payu || {}; const sandbox = cfg.sandbox !== false;
+        const action = sandbox ? 'https://sandbox.checkout.payulatam.com/ppp-web-gateway-payu/' : 'https://checkout.payulatam.com/ppp-web-gateway-payu/';
+        // Construye un formulario dinámico y lo envía
+        const form = document.createElement('form');
+        form.method = 'POST'; form.action = action; form.target = '_blank';
+        const fields = {
+          merchantId: cfg.merchantId, accountId: cfg.accountId, description: cfg.description,
+          referenceCode: cfg.referenceCode, amount: String(total || cfg.amount || '10000'), tax: cfg.tax,
+          taxReturnBase: cfg.taxReturnBase, currency: cfg.currency, signature: cfg.signature,
+          buyerEmail: cfg.buyerEmail, responseUrl: cfg.responseUrl, confirmationUrl: cfg.confirmationUrl
+        };
+        for(const [k,v] of Object.entries(fields)){
+          const input = document.createElement('input'); input.type='hidden'; input.name=k; input.value=v||''; form.appendChild(input);
+        }
+        document.body.appendChild(form); form.submit(); form.remove();
+        document.getElementById('checkoutInfo').innerHTML = 'Enviando a PayU (modo ' + (sandbox?'prueba':'producción') + ')…';
+      }
+    }
+
+    // ==== INIT ====
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts();
+    updateCartBadges();
+  </script>
+</body>
+</html>
